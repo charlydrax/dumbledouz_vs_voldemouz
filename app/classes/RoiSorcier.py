@@ -18,9 +18,11 @@ class RoiSorcier(BasePersonnage):
         self._esquive_chance = 0.3
 
     def choisir_frappe(self) -> dict:
+        """choix de la frappe à utiliser"""
         return random.choice(self.frappes)
     
     def frappe(self, cible, force: int):
+        """effectue une frappe sur la cible"""
         if cible.esquive():
             print(f"💨 {cible.nom} esquive l'attaque !")
             return
@@ -29,15 +31,17 @@ class RoiSorcier(BasePersonnage):
         total = force + self.experience
 
         # Appliquer les dégâts à la cible
-        cible.recoit_degat(self, force)
+        cible.recoit_degat(self, total)
 
         # Augmenter l'expérience du joueur
         self.experience += next(f["xp"] for f in self.frappes if f["force"] == force)
 
     def esquive(self) -> bool:
+        """détermine si le personnage esquive une attaque"""
         return random.random() < self._esquive_chance
 
     def recoit_degat(self, adversaire, force: int):
+        """le personnage reçoit des dégâts"""
         total = force + adversaire.experience
         self.degats += total
         print(f"🔥 {self.nom} reçoit {total} dégâts")
